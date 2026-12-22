@@ -1,11 +1,14 @@
-import './App.css';
-import Dashboard from './components/Dashboard';
+import { ConfigProvider, theme } from "antd";
+import React from "react";
+import Dashboard from "./components/Dashboard";
+
+const antdTheme = { algorithm: theme.darkAlgorithm, token: { colorBgContainer: "#091823" } };
 
 function App() {
   return (
-    <div className="App">
-     <Dashboard/>
-    </div>
+    <ConfigProvider theme={antdTheme}>
+      <Dashboard />
+    </ConfigProvider>
   );
 }
 
