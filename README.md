@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# User Analytics Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive analytics dashboard built with React, Ant Design and Apache ECharts. It shows headline metrics alongside traffic, location, conversion and engagement charts.
 
-## Available Scripts
+**Live demo:** <https://rimple-chaudhary.github.io/assignment-online>
 
-In the project directory, you can run:
+![The dashboard on a desktop screen](docs/dashboard.png)
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Headline metrics** with the change since the last period, coloured by direction
+- **User traffic:** sign-ups, subscriptions and trend by month, for the full year or the last three or six months
+- **Location:** stacked visits by country and city for each day
+- **Conversion rate:** share of users at each stage
+- **Website analytics:** visitors and sign-ups by week, month or year
+- Responsive layout from phone to desktop, with tooltips and a text description for every chart
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The dashboard uses sample data and has no backend.
 
-### `npm test`
+## Tech stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Area | Tools |
+|---|---|
+| UI | React 18, Ant Design 5 |
+| Charts | Apache ECharts 6 |
+| Build | Create React App |
+| Tests | Jest, React Testing Library |
+| Hosting | GitHub Pages |
 
-### `npm run build`
+## Getting started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Requires Node.js 20 or later.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/rimple-chaudhary/assignment-online.git
+cd assignment-online
+npm install
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The app opens at <http://localhost:3000>. It needs no environment variables.
 
-### `npm run eject`
+| Command | Purpose |
+|---|---|
+| `npm start` | Run the development server |
+| `npm test` | Run the tests in watch mode |
+| `npm run build` | Create a production build in `build/` |
+| `npm run deploy` | Build and publish to the `gh-pages` branch |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── App.js                  # Ant Design theme
+├── data.js                 # Sample data
+└── components/
+    ├── Dashboard.js        # Page layout
+    ├── Tiles.js            # Headline metrics
+    ├── Panel.js            # Titled card shared by the charts
+    └── charts/
+        ├── EChart.js       # Creates, resizes and disposes an ECharts instance
+        ├── theme.js        # Shared colours, axes, legend and tooltip
+        └── *Chart.js       # One file per chart: data in, ECharts option out
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+All data lives in `src/data.js`, so connecting the dashboard to an API means replacing that one module. `EChart` imports only the chart types in use, which keeps the rest of the library out of the bundle.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Author
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Rimple Chaudhary · [GitHub](https://github.com/rimple-chaudhary) · [Portfolio](https://www.rimple-chaudhary.dev)
